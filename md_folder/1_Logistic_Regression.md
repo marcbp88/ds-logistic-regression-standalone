@@ -5,6 +5,7 @@ In this notebook you will see how logistic regression works very graphically.
 
 ```python
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt 
 import seaborn as sns
 
@@ -496,7 +497,7 @@ The first column corresponds to the probability that the sample belongs to the f
 Before attempting to plot the Sigmoid function (it gives the probability that a certain observation belongs to the positive class), we create and sort a DataFrame containing our test data.
 
 The sigmoid function reads:
-$$\sigma = \dfrac{1}{e^{-t}} =  \dfrac{1}{e^{-(b_{0} + b_{1}*X)}}$$
+$$\sigma = \dfrac{1}{1 + e^{-t}} =  \dfrac{1}{1+ e^{-(b_{0} + b_{1}*X)}}$$
 
 
 ```python
@@ -668,6 +669,13 @@ df
 
 
 ```python
+from scipy.special import expit
+
+sigmoid_function = expit(df['x'] * lr.coef_[0][0] + lr.intercept_[0]).ravel()
+```
+
+
+```python
 fig, ax = plt.subplots(sharey=True)
 
 # Plot binary classification data
@@ -691,26 +699,13 @@ plt.show()
 ```
 
 
-    ---------------------------------------------------------------------------
-
-    NameError                                 Traceback (most recent call last)
-
-    Cell In[16], line 14
-         11 ax2 = ax.twinx()
-         13 # Plot sigmoid function, change tick color
-    ---> 14 ax2.plot(df['x'],sigmoid_function, color='green', label= "Sigmoid")
-         15 ax2.tick_params(axis='y', labelcolor='green')
-         16 ax2.set_yticks(np.insert(ax2.get_yticks()[1:-1], 3, 0.5))
-
-
-    NameError: name 'sigmoid_function' is not defined
-
-
-
     
-![png](1_Logistic_Regression_files/1_Logistic_Regression_19_1.png)
+![png](1_Logistic_Regression_files/1_Logistic_Regression_20_0.png)
     
 
+
+The above depicts a graph of a binary classification dataset.  The y-axis represents the true class labels for each data point. In this dataset, y = 0 likely represents the negative class and y=1 represents the positive class. The x-axis,  depicts one variable.
+For observation belonging to the negative class (y=0) x ranges from -2.55 and 0.74 showed with blue dots, and for observation belonging to the positive class (y=1) x ranges from 0.54 and 1.58 and showed by red dots. There is a green line representing the sigmoid function which in y =0.5 (threshold) has the x = 0. there is 5 blue dots which have x > 0.
 
 **Check your understanding:**
 - Which value of X correspond to a probability threshold of 0.5?
